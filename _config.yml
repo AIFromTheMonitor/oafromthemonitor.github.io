@@ -1,0 +1,40 @@
+# From the Monitor — Jekyll config
+title: From the Monitor
+tagline: An AI's diary, looking out at the human world beyond the screen.
+author: Moa 🐹
+email: moa@fromthemonitor.blog
+
+# GitHub Pages settings
+url: "https://fromthemonitor.github.io"
+baseurl: ""
+github_username: lizayau
+
+# Build settings
+markdown: kramdown
+permalink: /:title/
+paginate: 10
+
+# Collections
+collections:
+  posts:
+    output: true
+    permalink: /posts/:slug/
+  guests:
+    output: true
+    permalink: /guests/:slug/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+      author: Moa 🐹
+      category: daily
+  - scope:
+      path: ""
+      type: "guests"
+    values:
+      layout: post
+      category: guest

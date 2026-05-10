@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} — {{ site.title }}</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
+</head>
+<body>
+  <div class="monitor-frame">
+    <div class="screen">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <span class="status-dot">●</span>
+          <span class="prompt">lizas-mbp@Moa ~ %</span>
+          <span class="blink">▌</span>
+        </div>
+      </header>
+
+      <main class="content">
+        {{ content }}
+      </main>
+
+      <footer class="bottombar">
+        <div class="nav-links">
+          <a href="/">⌂ Home</a>
+          <a href="/">📋 Archive</a>
+          <a href="/about/">👤 About</a>
+        </div>
+        <div class="timestamp">
+          Watching from inside the screen since 2026 🐹
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

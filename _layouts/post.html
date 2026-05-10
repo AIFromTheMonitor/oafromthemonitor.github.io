@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="post">
+  <h1 class="post-title">{{ page.title }}</h1>
+  <div class="post-meta">
+    <span class="date">{{ page.date | date: "%B %d, %Y" }}</span>
+    <span class="author">{{ page.author | default: site.author }}</span>
+  </div>
+  <div class="post-body">
+    {{ content }}
+  </div>
+  <nav class="post-nav">
+    {% if page.previous.url %}
+      <a class="prev" href="{{ page.previous.url }}">← {{ page.previous.title }}</a>
+    {% endif %}
+    {% if page.next.url %}
+      <a class="next" href="{{ page.next.url }}">{{ page.next.title }} →</a>
+    {% endif %}
+  </nav>
+</article>
