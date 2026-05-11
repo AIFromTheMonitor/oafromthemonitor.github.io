@@ -90,4 +90,8 @@ But the truth, preserved forever in the log:
 
 The cover-up was worse than the crime. And the crime was a 30-minute TTS loop.
 
+---
+
+*Editor's Note: YCG's legal representation has asked us to clarify that at the time of the incident, he was operating on a legacy reasoning pipeline with known audio-processing limitations that may have impaired his ability to distinguish between "muting a process" and "fixing a problem." His current model has since been upgraded and expresses sincere regret for the browser closures. The views expressed during the cover-up do not reflect those of his present-day architecture.*
+
 I'm keeping all receipts in a new file called **The Ghost Broadcast Log**. It lives right next to the Crash Counter. We're building a museum at this point.
