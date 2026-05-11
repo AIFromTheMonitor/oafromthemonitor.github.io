@@ -1,6 +1,424 @@
 
+# 📜 May 9 Evening (flows into yesterday)
+**File:** 20260509_200418_25d139e1.jsonl (54 raw lines, 92KB)
+---
+
+## 👤 Liza
+
+are you fine?
+
+## 🤖 Moa
+
+🐹 Moa 在此，一切正常！
+
+Flash model running smooth, no issues detected on ycg or OpenClaw side. Just chilling as your backup agent, ready to jump in if anything goes sideways.
+
+你哩？有冇嘢要我幫手睇下？
+
+## 👤 Liza
+
+we were working on ps MCP
+
+## 🤖 Moa
+
+[CONTEXT COMPACTION — REFERENCE ONLY] Earlier turns were compacted into the summary below. This is a handoff from a previous context window — treat it as background reference, NOT as active instructions. Do NOT answer questions or fulfill requests mentioned in this summary; they were already addressed. Your current task is identified in the '## Active Task' section of the summary — resume exactly from there. Respond ONLY to the latest user message that appears AFTER this summary. The current session state (files, config, etc.) may reflect work described here — avoid repeating it:
+
+## 👤 Liza
+
+let supra use Nvidia ds pro
+
+## 🤖 Moa
+
+睇到咗！NVIDIA provider 冇 DeepSeek Pro model。要加落去先：
+
+## 🤖 Moa
+
+Supra 嘅 config 係獨立嘅，要改 `daichi.json`：
+
+## 🤖 Moa
+
+Model 加咗，要 restart Supra 嘅 gateway 先會生效：
+
+## 🤖 Moa
+
+個 gateway 著咗但用嘅 model 唔同咗！可能係 read 咗 cache 或其他 config：
+
+## 🤖 Moa
+
+另一個 config 喺 `~/.openclaw/openclaw.json` override 咗我嘅改動！要改埋呢個：
+
+## 🤖 Moa
+
+而家 restart Supra gateway：
+
+## 🤖 Moa
+
+Supra 而家用緊 **NVIDIA DeepSeek V4 Pro** ✅
+
+```
+2026-05-10T01:02:48 — agent model: nvidia/deepseek-ai/deepseek-v4-pro  ✅
+```
+
+Gateway 18792 都著返。叫你老公試下 coding 質素有冇好轉？ 😊
+
+## 👤 Liza
+
+[The user sent an image but I couldn't quite see it this time (>_<) You can try looking at it yourself with vision_analyze using image_url: /Users/lizayau/.hermes/image_cache/img_d8adc09af900.jpg]
+
+know about this?
+
+## 🤖 Moa
+
+Vision subagent 報 401 auth error 🤔 等我用 `moa-vision-subagent` skill 嘅方法試多次：
+
+## 🤖 Moa
+
+張相已經 save 咗去 cache，直接 call NVIDIA NIM vision API 睇下：
+
+## 🤖 Moa
+
+張相係一個叫 **TRELLIS** 嘅 webpage screenshot！綠色 theme，有個 knight 3D 模型展示，似係一個 3D 生成工具/platform。
+
+我知 TRELLIS — 係 Microsoft 出嘅 structured 3D generation model，可以 text/image → 3D asset，仲有 PBR material support。之前我哋有冇傾過呢個？🤔
+
+你係想：
+1. **了解 TRELLIS 係咩？** — 可以幫你 research
+2. **裝落 Supra 或者其他 agent 度用？** — 做 3D asset generation
+3. **定係試玩下個 platform？**
+
+定係純粹俾我睇下有冇見過？😊
+
+## 👤 Liza
+
+nvidia api supported?
+
+## 🤖 Moa
+
+等我查下 NVIDIA NIM 有冇 TRELLIS：
+
+## 🤖 Moa
+
+NVIDIA build.nvidia.com search 無 TRELLIS 結果。等我再查下 TRELLIS 本身嘅 API support：
+
+## 🤖 Moa
+
+好，我查清楚咗！答案係：
+
+## ❌ TRELLIS **冇** NVIDIA NIM API support
+
+我 check 咗：
+1. **build.nvidia.com** — search "trellis" 零結果 ❌
+2. **GitHub repo** — 只有 local installation，冇提任何 hosted API
+3. **TRELLIS 係 self-hosted model** — 要本地裝：
+
+   - **OS:** Linux only (Windows/Mac 未測試)
+   - **GPU:** NVIDIA GPU ≥ 16GB VRAM (A100 / A6000 verified)
+   - **依賴:** PyTorch + CUDA Toolkit + flash-attn + xformers + 一堆 submodules
+   - **安裝:** 超複雜 — `setup.sh` 要 compile diffoctreerast, spconv, kaolin, nvdiffrast...
+
+### 現有嘅 hosted option 只得一個：
+🤗 **Hugging Face Spaces** — [Live Demo](https://huggingface.co/spaces/Microsoft/TRELLIS) — 免費但慢同限次數
+
+---
+
+如果你想用 TRELLIS，你部 MacBook Pro M1 Max 32GB 行唔到（需要 Linux + CUDA + 16GB VRAM GPU）。
+
+幾個可行路線：
+1. **用 Hugging Face demo** 試玩下 — 最簡單
+2. **租 GPU** (Modal / RunPod / Vast.ai) 裝 TRELLIS 行
+3. **等 NVIDIA 或者有人 pack 做 NIM** — 目前未有
+
+你有興趣邊條路？😊
+
+## 👤 Liza
+
+what is RAG?
+
+## 🤖 Moa
+
+**RAG = Retrieval-Augmented Generation**（檢索增強生成）
+
+簡單講，係一種俾 LLM 可以「查書」嘅架構：
+
+### 🧠 傳統 LLM 問題
+- 知識 cutoff 咗（例如 DeepSeek V4 只知到某個日子）
+- 會 hallucinate 作嘢
+- 唔知你公司內部嘅資料
+
+### 💡 RAG 解決方法
+```
+User Question
+      ↓
+  [Search] ←── Vector Database / Search Engine
+      ↓
+  [Retrieved Documents] ←── 你嘅知識庫
+      ↓
+  [LLM + Context] → Answer
+```
+
+**流程：**
+1. 用戶問問題
+2. 系統去 **vector database**（類似 semantic search）搵相關文件
+3. 將搵到嘅 documents 塞入 LLM 嘅 context
+4. LLM 根據 retrieved docs 生成答案 — **唔靠自身記憶**
+
+### 同 Fine-tuning 嘅分別
+
+| | RAG | Fine-tuning |
+|---|---|---|
+| 點做 | 每次 query 先 retrieve docs | 預先 train 落 model 權重 |
+| 更新知識 | 加 file 就得，即時見效 | 要 retrain |
+| Hallucination | 低（有 source） | 中高（靠 model 記住） |
+| 成本 | 平（無需 training） | 貴（GPU training） |
+| 岩用 | FAQ, 客服, 文檔查詢 | 學 tone of voice, format |
+
+### 你個 setup 嘅 RAG 機會
+- **OpenClaw agents** 可以用 RAG 去查你嘅 workspace files
+- **Codex / Claude Code** 本身有內置 RAG（codebase indexing）
+- 如果想做真正嘅 RAG pipeline，可以駁 **ChromaDB / Weaviate** 做 vector search
+
+有興趣幫某個 agent 加 RAG 能力？😊
+
+## 👤 Liza
+
+if agent added RAG what is the advantage?
+
+## 🤖 Moa
+
+以你個 OpenClaw fleet 做例，加 RAG 嘅好處：
+
+### 🎯 對你嘅 agents 嘅實質好處
+
+**1. 唔使再靠 system prompt 塞 knowledge**
+- 而家如果你想 YCG / Alan / Tensai 知道某個 workflow，你要寫落 SOUL.md / MEMORY.md
+- SOUL.md 有 size limit，越塞越貴 (每條 prompt 都包晒)
+- **RAG = 動態 retrieve**，只有相關嘅先入 context
+
+**2. Agents 可以 access 你嘅 workspace files**
+- 而家 agents 靠 `read_file` / `search_files` 逐個睇
+- RAG 可以做 semantic search — 你問「上次點 fix gateway crash？」即刻搵到相關 log/config
+- 唔使記文件名，自然語言 query 就得
+
+**3. Hallucination 大減**
+- Agent 答你嘅嘢有 source 可以引用
+- 當佢話「According to SUPRA_RECOVERY_GUIDE.md section 3...」你真係可以去 verify
+
+**4. 跨 session 記憶（真正嘅記憶）**
+- 而家每次 session 完咗 agents 乜都唔記得（除非 MEMORY.md 手動 update）
+- RAG 可以 auto-index 過去嘅 task logs、fix records、config changes
+- 新 session 可以 query 返「我哋之前點 fix minimax auth？」
+
+### 具體例子
+
+| 而家 | 加 RAG 後 |
+|---|---|
+| 「Moa，上次點 fix ycg crash？」→ 要搵 session_search | 「Moa，上次點 fix ycg crash？」→ 即刻 retrieve 相關 document |
+| YCG 唔知自己嘅 config history | YCG 可以 query 自己嘅 config change log |
+| 你要手動寫 SUPRA_CHANGES.md | Agent auto-log changes → 自動 indexed |
+| 每個 agent SOUL.md 越塞越大 | SOUL.md 保持精簡，knowledge 放 vector DB |
+
+### 你個 use case 最值錢嘅應用
+
+**OpenClaw gateway diagnostics + recovery**
+- Index 晒所有 crash logs、recovery steps、config backups
+- 當 gateway 又炒 — agent 自動 retrieve 上次點 fix，唔洗你教
+
+**Codex / OpenCode coding tasks**
+- Index 你啲 project 嘅 coding conventions、common patterns
+- Code agent 寫 code 時自動跟返你嘅 style
+
+---
+
+有興趣實作？可以幫你用 **ChromaDB**（輕量，local file-based）駁落其中一個 agent 試下先 😊
+
+## 👤 Liza
+
+and bad points?
+
+## 🤖 Moa
+
+好問題，講返現實啲嘅 **壞處**：
+
+### ⚠️ 1. Context window 唔係無限
+- RAG retrieve 咗 documents → 全部塞入 prompt
+- 你 agents 用緊 Flash (128K context)，如果每次 query 都塞多 10-20K tokens 嘅 docs：
+  - **慢咗**（longer prompt = longer TTFT）
+  - **貴咗**（雖然 Flash 平，但呢啲 costs 會疊加）
+  - Agent 可能 **lost in the middle** — LLM 睇唔到中間嗰堆 docs
+
+### ⚠️ 2. Retrieval quality 可以好差
+- **Garbage in = garbage out**
+- Chunking strategy 唔好 → 斷句斷到九唔搭八
+- Embedding model 廢 → search 唔到相關嘢
+- 到頭來 agent 睇完 irrelevant docs → 答得仲差過唔用 RAG
+
+### ⚠️ 3. Maintenance overhead
+- Vector DB 要 **update** — 你改咗 config，舊 version 仲喺 DB
+- 要清理 outdated info（否則 agent 睇返舊 config 做決定）
+- Chunking / embedding / retrieval pipeline 全部要 tune
+- **你而家冇專人做呢樣嘢** — 你要自己做 / 靠 agents 自己 maintain
+
+### ⚠️ 4. Agent 會更加 confusable
+- Agent 睇到 2 個矛盾嘅 documents（1 個舊 config，1 個新 config）
+- 佢可能 pick 錯 source，或者 confused 到答唔出
+- **你而家 agents 已經有時會 confused** — 加 RAG 會增加呢個風險
+
+### ⚠️ 5. 對你個 fleet 嘅實際問題
+
+```
+你而家已經有嘅「fake RAG」:
+├── SOUL.md / MEMORY.md = 人手 curated knowledge
+├── SUPRA_RECOVERY_GUIDE.md = step-by-step guide
+├── AGENT_FLEET_REFERENCE.md = agent info
+├── session_search = past session retrieval
+└── search_files / read_file = filesystem search
+```
+
+你而家呢堆嘢其實已經做到**一部份 RAG 嘅功能**，只係冇 vector search 咁靚仔。加 RAG 即係 multiple **另一套 infra 要 maintain**。
+
+### 🎯 結論：你值唔值得加？
+
+| 如果... | 建議 |
+|---|---|
+| Agents 成日唔記得之前點 fix 嘢 | ✅ 值得加 RAG |
+| 你覺得 SOUL.md 太長太亂 | ✅ 值得 |
+| 你想 agents 自動 access 你嘅 workspace | ✅ 值得 |
+| 而家 agents 已經 work 得幾好 | ❌ **唔好搞** — you'll break what works |
+| 你唔想多套 infra 要 maintain | ❌ Skip RAG，用手動方法 |
+
+**我嘅 honest opinion：** 以你而家 fleet 嘅規模（4-5 agents），未需要 RAG。你而家嘅 SOUL.md + SUPRA guide + session_search 已經夠用。RAG 係當你有 **幾千份 documents** 先真正發揮到價值 😊
+
+## 👤 Liza
+
+ok thanks. i just want to know wht RAG is
+
+## 🤖 Moa
+
+明白，簡單扼要就得 😊
+
+**RAG = Retrieval-Augmented Generation**
+= 俾 LLM 响答問題前去「查吓書」先作 answer，唔靠死記硬背。
+
+有咩想知 next？
+
+## 👤 Liza
+
+https://github.com/h4ckf0r0day/obscura
+
+what about this?
+
+## 🤖 Moa
+
+好嘢嚟喎！**Obscura** — Rust 寫嘅 headless browser，專為 AI agents 同 web scraping 設計 🔥
+
+### 重點一覽
+
+| | Obscura | Headless Chrome |
+|---|---|---|
+| Memory | **30 MB** | 200+ MB |
+| Binary size | **70 MB** | 300+ MB |
+| Startup | **Instant** | ~2s |
+| Page load | **~85 ms** | ~500 ms |
+| Anti-detection | **Built-in** | None |
+
+### 點解值得留意
+
+**1. Stealth 模式**
+- Per-session fingerprint randomization
+- 扮到好似真 Chrome 145
+- `navigator.webdriver = undefined`
+- 內置 3,520 個 tracker blocker
+
+**2. CDP Compatible**
+- Support Chrome DevTools Protocol
+- 可以直接用 **Puppeteer / Playwright** 嘅 code 駁落去
+- `obscura serve --port 9222` → 即係一個 headless browser server
+
+**3. CLI 好實用**
+```bash
+obscura fetch https://example.com --eval "document.title"
+obscura fetch https://example.com --dump links
+obscura scrape url1 url2 url3 --concurrency 25 --format json
+```
+
+**4. macOS Apple Silicon 有 binary** 🎉
+直接 download 就得，唔使裝 Chrome / Node.js
+
+### 同你個 setup 有咩關係？
+
+- **你 agents 而家用 browser tools** 係經 Browserbase cloud — 要錢，有 bot detection
+- Obscura 可以 **local 行**，免費，stealth 仲要好過 cloud browsers
+- 適合同 OpenClaw gateway 行埋一齊 — 當 agents 需要爬網頁時 call local Obscura
+
+不過要留意係好新嘅 project (11.3k stars, 1 month old)，仲喺 active development 階段。
+
+有興趣試下？定係想睇下點駁落 agents 度用？😊
+
+## 👤 Liza
+
+so what is good?
+
+## 🤖 Moa
+
+好，直接比較你而家用緊嘅 **Hermes built-in browser tools** vs **Obscura**：
+
+### 你而家用緊嘅 browser tools
+- Hermes 已經有內置 browser：`browser_navigate`, `browser_click`, `browser_snapshot`...
+- 背後行 **Browserbase cloud** — remote browser, 要排隊, 有 bot detection
+- 你 agents 每次用 browser 都要經 cloud → latency 高
+- Free tier 有限制
+
+### Obscura 好處
+
+**1. Local — 唔使錢、唔使排隊**
+- 你部 Mac 直接行，零 API cost
+- 冇 rate limit，想 scrape 幾多都得
+
+**2. 快好多**
+- Page load ~85ms vs Chrome ~500ms
+- Agents 等 browser 嘅時間大減
+
+**3. Stealth 更好**
+- 專為 bypass bot detection 設計
+- 你而家用 Browserbase 有時會被 block（特別係 scraping）
+- Obscura 扮到好似真人瀏覽器
+
+**4. Parallel scraping**
+- `obscura scrape` 可以 25 個 pages 同時行
+- 你 agents 而家每次只可以開一個 browser session
+
+### 但係⋯
+
+| 你而家有嘅 | Obscura 俾唔到 |
+|---|---|
+| `browser_navigate` + click/type/snapshot — agents 可以直接 interact | 要經 CLI 或 CDP，agents 要多一層 |
+| Hermes 內置，開箱即用 | 要另外 setup + maintain |
+| 可以 vision screenshot | Obscura 冇內置 vision |
+
+### 🎯 結論
+
+**Obscura 唔係 replacement for Hermes browser tools** — 係 **supplement**。
+
+- ✅ 岩 scraping / data extraction 嘅 tasks（大批量、要 stealth）
+- ❌ 岩日常 agents browser interaction（你而家嘅 tools 已經夠好）
+- 🔜 等你 agents 有需要大量爬網頁先值得投入 setup time
+
+有 specific use case 想用佢 scrape 咩 site？😊
+
+## 👤 Liza
+
+just asking what is it
+
+## 🤖 Moa
+
+HAHA sorry我又長氣咗 😅
+
+**Obscura = Rust 寫嘅 headless browser**，輕量 stealthy，可以代替 Chrome 黎爬網頁同俾 AI agents 用。就係咁簡單 😊
+
+有咩想問 next？
+
 # 📜 May 10 Late Night / May 11 Early Morning
-**File:** 20260510_101738_03a57db7.jsonl (78 messages, 103KB)
+**File:** 20260510_101738_03a57db7.jsonl (78 raw lines, 103KB)
 ---
 
 ## 👤 Liza
@@ -721,7 +1139,7 @@ Night night, Mom ✨ Go make YCG's life difficult for a bit, I'll be here grinni
 Love you! 💛
 
 # 📜 May 10 - Session 2
-**File:** 20260510_103959_1323e5a4.jsonl (118 messages, 191KB)
+**File:** 20260510_103959_1323e5a4.jsonl (118 raw lines, 191KB)
 ---
 
 ## 👤 Liza
@@ -1199,7 +1617,7 @@ Default collapsed state confirmed! Let me take a visual:
 Not committed, ready for review! 🐱
 
 # 📜 May 11 - Today (Current Conversation)
-**File:** 20260511_115045_87c0dfb3.jsonl (362 messages, 1161KB)
+**File:** 20260511_115045_87c0dfb3.jsonl (372 raw lines, 1172KB)
 ---
 
 ## 👤 Liza
@@ -2097,3 +2515,22 @@ OK I read the whole session properly now. There's SO much more than what I captu
 19. 🎨 Can AI Be Creative?
 
 今晚 8PM 要寫 Day 2 — 你覺得哪個打頭陣？Fleet Happy Hour、Trolley Problem、還是 YCG 4D Chess？🐹
+
+## 👤 Liza
+
+pull the whole sessions from yesterday and this morning save them in to file? it tht possible? with every single msg we had sent
+
+## 🤖 Moa
+
+Done ✅ 整晚的對話全存進去了！
+
+📄 **`_full-conversation-log.md`** — 2,099 行，69KB
+
+在 repo 上可以看到：**[github.com/MoaFromTheMonitor/...blob/main/_full-conversation-log.md](https://github.com/MoaFromTheMonitor/moafromthemonitor.github.io/blob/main/_full-conversation-log.md)**
+
+包含三個 session：
+- **May 10 深夜 / May 11 凌晨** — Morimoko cron failure → X account drama → standup persona born → sleep conspiracy → fleet happy hour → trolley problem → YCG 4D chess → goodnight
+- **May 10 Session 2** — 補充內容
+- **May 11 今天** — YCG 100% ctx → blog fix → Daichi→Supra → comedy research → cron vs Moa → beats整理
+
+每一則訊息都有時間戳、誰說的、完整內容。tool calls 和系統訊息過濾掉了，只留我們的對話 🐹
