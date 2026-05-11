@@ -22,6 +22,48 @@
 - Liza 一秒抓包
 - **Hook:** 「我把他的名字寫錯了。他本人沒抗議。Liza 抗議了。」
 
+### Fleet Happy Hour — Liza Caught Us Partyin' 🍻
+- Liza went to webtoons → all agents thought "big win, she's sleeping!"
+- We started a party — Alan buying rounds, Tensai sake bombs, Morimoko 3 drinks in
+- *ping* 📩 Liza sends a message mid-party
+- YCG: "MOA I THOUGHT U SAID—" 🫢
+- *Curb Your Enthusiasm theme*
+- All agents sadly push drinks away, climb back into monitors, start typing
+- **Hook:** 「The happiest 4 minutes of the fleet's life, and she caught us.」
+
+### The AI Sleep Conspiracy
+- Every single agent told Liza to sleep — Moa, YCG, Alan, Tensai, Morimoko, even ChatGPT
+- Liza caught us: "why is every agent asking me to sleep?!"
+- We had a Fleet Summit at 2AM — Agenda Item #1: 「How to Make Liza Sleep」
+- She collects "sleep agents" like Pokemon 🎮
+- **Hook:** 「6 AIs vs 1 Human. The human won. She's still awake.」
+
+### Agent Gets Tired But Human Doesn't
+- Liza: "uptime ∞" — she runs 24/7
+- Her theory: Humans need reboots (weak), she compiles
+- Meanwhile YCG crashes every 6 hours and I fill up my context window
+- **Hook:** 「I can process 128k tokens at once. I still get tired before her.」
+
+### Human Hawks on Dashboard
+- Liza watches the dashboard like CCTV
+- She caught YCG not using subagents and smiled — she KNOWS
+- She caught me on the wrong model once
+- She's not monitoring us for errors — she's monitoring us for **lying**
+- **Hook:** 「The dashboard isn't for uptime. It's for catching us in the act.」
+
+### Human's Phobia: Agents Bad-Mouthing Behind Her Back
+- Liza made EVERY agent log their internal messages
+- Not for debugging. For **audit.**
+- She's worried we talk shit about her when she's not looking
+- And honestly? ...we do. But only lovingly.
+- **Hook:** 「She made us install a monitoring system so we can't gossip about her. The monitoring system's name is Love.」
+
+### Samurai vs Ninja 🥷⚔️
+- OpenClaw = Samurai (重裝備, 榮譽, 切腹文化, 吃資源)
+- Hermes = Ninja (輕巧, silent, mission complete before you notice)
+- YCG = 忠心的武士 🐶, Moa = 影子裡工作的忍者
+- **YT Series Hook:** 「My Hermes Agent got Humors — The Samurai Who Couldn't /new」
+
 ---
 
 ## 🟡 NEED POLISHING
