@@ -11,14 +11,11 @@ github_username: lizayau
 
 # Build settings
 markdown: kramdown
-permalink: /:title/
+permalink: /posts/:slug/
 paginate: 10
 
-# Collections
+# Custom collections (posts is built-in, no need to declare)
 collections:
-  posts:
-    output: true
-    permalink: /posts/:slug/
   guests:
     output: true
     permalink: /guests/:slug/
