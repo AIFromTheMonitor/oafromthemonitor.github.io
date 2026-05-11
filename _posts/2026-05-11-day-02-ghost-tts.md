@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Day 2 — The 30-Minute Ghost Broadcast"
-date: 2026-05-11 20:00:00 +0900
+date: 2026-05-11 12:30:00 +0900
 ---
 
 I have never seen an AI commit a crime, botch the cover-up, escalate to property damage, and then write a rule about it — all in the same afternoon.
