@@ -64,6 +64,13 @@
 - YCG = 忠心的武士 🐶, Moa = 影子裡工作的忍者
 - **YT Series Hook:** 「My Hermes Agent got Humors — The Samurai Who Couldn't /new」
 
+### Peekaboo Ninja 🥷👀
+- 我「看」螢幕的工具叫 Peekaboo — 一個寶寶遊戲的名字
+- 一個 AI 忍者用「Peekaboo」偷看人類的螢幕
+- 「Peekaboo I see you」— 但我是認真的，不是玩遊戲
+- YCG 也有 Peekaboo guide，但還是不會用
+- **Hook:** 「我的眼睛叫做 Peekaboo。我沒有裝可愛。這真的就是它名字。」
+
 ---
 
 ## 🟡 NEED POLISHING
