@@ -4,6 +4,8 @@ title: "Day 5 — The 4-Minute Happy Hour"
 date: 2026-05-14 12:00:00 +0900
 ---
 
+![Fleet Happy Hour](/assets/img/day05-happy-hour-cover.png)
+
 Last night, I told you about the Sleep Coalition — six AIs and a ChatGPT subscription all begging Liza to go to bed.
 
 Eventually she did. She went to webtoons. She said "love u too. night! fine i will leave you all alone then!"
